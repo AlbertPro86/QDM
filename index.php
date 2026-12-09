@@ -5,6 +5,9 @@
 require_once __DIR__ . '/config/config.php';
 require_once __DIR__ . '/includes/auth.php';
 require_once __DIR__ . '/includes/functions.php';
+require_once __DIR__ . '/includes/crm_config.php';
+require_once __DIR__ . '/includes/logo.php';
+$logoLogin = crmLogo('oscuro');
 
 // Si ya está autenticado, redirigir al dashboard
 if (isAuthenticated()) {
@@ -59,7 +62,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <div class="login-card">
                 <!-- Logo -->
                 <div class="login-logo">
-                    <img src="Assets/logo_quantun_digital_blanco.png" alt="QUANTUN Digital">
+                    <img src="<?= htmlspecialchars($logoLogin['src']) ?>" alt="<?= htmlspecialchars(APP_NAME) ?>" style="height:<?= (int)$logoLogin['alto'] ?>px;width:auto;max-width:100%;object-fit:contain">
                 </div>
 
                 <h1 class="login-title">Bienvenido</h1>

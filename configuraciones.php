@@ -240,6 +240,91 @@ include __DIR__ . '/includes/header.php';
         </div>
     </div>
 
+    <!-- ── Logo y tamaño ─────────────────────────────────────────────────── -->
+    <div class="card animate-fade-up" id="cardLogo">
+        <div class="card-header" style="padding:8px 12px;display:flex;align-items:center;gap:6px">
+            <div style="width:28px;height:28px;border-radius:4px;background:#E8EEFC;display:flex;align-items:center;justify-content:center;flex-shrink:0">
+                <svg width="14" height="14" fill="none" stroke="#2554EB" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            </div>
+            <div>
+                <h3 class="card-title" style="margin:0;font-size:11px;font-weight:700">Logo y tamaño</h3>
+                <p style="margin:0;font-size:9px;color:#64748B;line-height:1.2">Sube tu logo y ajusta su tamaño en el menú y en el inicio de sesión</p>
+            </div>
+        </div>
+        <div class="card-body" style="padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:14px" id="logoGrid">
+
+            <!-- Menú lateral (fondo claro) -->
+            <div style="border:1px solid var(--color-border);border-radius:8px;overflow:hidden;display:flex;flex-direction:column">
+                <div style="padding:10px 12px;border-bottom:1px solid var(--color-border-light)">
+                    <div style="font-size:12px;font-weight:700;color:var(--color-text)">Menú lateral</div>
+                    <div style="font-size:11px;color:var(--color-text-light)">Logo para fondo claro (versión oscura del logo)</div>
+                </div>
+                <div style="background:#fff;height:84px;display:flex;align-items:center;padding:0 16px;border-bottom:1px solid var(--color-border-light)">
+                    <img id="lgPrevClaro" alt="Vista previa del logo del menú" style="height:28px;width:auto;max-width:170px;object-fit:contain">
+                </div>
+                <div style="padding:12px;display:flex;flex-direction:column;gap:12px">
+                    <div>
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+                            <label for="lgAltoMenu" class="form-label" style="font-size:11px;margin:0">Tamaño (alto)</label>
+                            <span style="display:inline-flex;align-items:center;gap:4px">
+                                <input type="number" id="lgAltoMenuNum" class="form-input" style="width:64px;padding:3px 6px;font-size:12px;text-align:right" inputmode="numeric"><span style="font-size:11px;color:var(--color-text-light)">px</span>
+                            </span>
+                        </div>
+                        <input type="range" id="lgAltoMenu" style="width:100%;accent-color:var(--color-primary)">
+                    </div>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap">
+                        <label class="btn btn-outline btn-sm" style="cursor:pointer;margin:0">
+                            <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                            Subir logo
+                            <input type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" style="display:none" onchange="subirLogo('claro', this)">
+                        </label>
+                        <button type="button" class="btn btn-ghost btn-sm" id="lgQuitarClaro" onclick="quitarLogo('claro')" style="display:none">Usar el original</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Inicio de sesión (fondo oscuro) -->
+            <div style="border:1px solid var(--color-border);border-radius:8px;overflow:hidden;display:flex;flex-direction:column">
+                <div style="padding:10px 12px;border-bottom:1px solid var(--color-border-light)">
+                    <div style="font-size:12px;font-weight:700;color:var(--color-text)">Inicio de sesión</div>
+                    <div style="font-size:11px;color:var(--color-text-light)">Logo para fondo oscuro (versión blanca del logo)</div>
+                </div>
+                <div style="background:#0F172A;height:84px;display:flex;align-items:center;justify-content:center;padding:0 16px;border-bottom:1px solid var(--color-border-light);overflow:hidden">
+                    <img id="lgPrevOscuro" alt="Vista previa del logo del login" style="height:36px;width:auto;max-width:100%;object-fit:contain">
+                </div>
+                <div style="padding:12px;display:flex;flex-direction:column;gap:12px">
+                    <div>
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+                            <label for="lgAltoLogin" class="form-label" style="font-size:11px;margin:0">Tamaño (alto)</label>
+                            <span style="display:inline-flex;align-items:center;gap:4px">
+                                <input type="number" id="lgAltoLoginNum" class="form-input" style="width:64px;padding:3px 6px;font-size:12px;text-align:right" inputmode="numeric"><span style="font-size:11px;color:var(--color-text-light)">px</span>
+                            </span>
+                        </div>
+                        <input type="range" id="lgAltoLogin" style="width:100%;accent-color:var(--color-primary)">
+                    </div>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap">
+                        <label class="btn btn-outline btn-sm" style="cursor:pointer;margin:0">
+                            <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                            Subir logo
+                            <input type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" style="display:none" onchange="subirLogo('oscuro', this)">
+                        </label>
+                        <button type="button" class="btn btn-ghost btn-sm" id="lgQuitarOscuro" onclick="quitarLogo('oscuro')" style="display:none">Usar el original</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div style="padding:12px 14px;border-top:1px solid #EDF1F7;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+            <span style="font-size:11px;color:var(--color-text-light)">PNG, JPG, WEBP o SVG · máx. 2 MB. El logo de las cotizaciones y correos se define en Plantillas.</span>
+            <div style="display:flex;gap:8px">
+                <button type="button" class="btn btn-ghost btn-sm" onclick="restablecerTamanos()">Restablecer tamaños</button>
+                <button type="button" onclick="guardarTamanosLogo()" id="btnGuardarLogo" class="btn btn-primary btn-sm">
+                    <svg width="12" height="12" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                    Guardar tamaños
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- ── Datos de la Empresa ───────────────────────────────────────────── -->
     <div class="card animate-fade-up">
         <div class="card-header" style="padding:8px 12px;display:flex;align-items:center;gap:6px">
@@ -718,6 +803,98 @@ async function enviarPrueba() {
         btn.innerHTML = '<svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg> Enviar prueba ahora';
     }
 }
+
+// ── Logo y tamaño ───────────────────────────────────────────────────────
+let LOGO = null;
+const lg = id => document.getElementById(id);
+
+function logoPintar() {
+    if (!LOGO) return;
+    lg('lgPrevClaro').src  = LOGO.claro.src;
+    lg('lgPrevOscuro').src = LOGO.oscuro.src;
+    lg('lgQuitarClaro').style.display  = LOGO.claro.personalizado  ? '' : 'none';
+    lg('lgQuitarOscuro').style.display = LOGO.oscuro.personalizado ? '' : 'none';
+}
+
+function logoLigar(rango, sliderId, numId, imgId, valor) {
+    const sl = lg(sliderId), nu = lg(numId), img = lg(imgId);
+    sl.min = nu.min = rango[0]; sl.max = nu.max = rango[1]; sl.step = 1;
+    const aplicar = v => {
+        v = Math.max(rango[0], Math.min(rango[1], Math.round(+v) || rango[0]));
+        sl.value = v; img.style.height = v + 'px';
+        return v;
+    };
+    sl.oninput = () => { nu.value = aplicar(sl.value); };
+    nu.oninput = () => { if (nu.value !== '') aplicar(nu.value); };
+    nu.onblur  = () => { nu.value = aplicar(nu.value); };
+    nu.value = aplicar(valor);
+}
+
+async function cargarLogo() {
+    try {
+        const r = await fetch('api/logo.php', { credentials: 'include' });
+        const d = await r.json();
+        if (!d.success) return;
+        LOGO = d.data;
+        logoPintar();
+        logoLigar(LOGO.rango_menu,  'lgAltoMenu',  'lgAltoMenuNum',  'lgPrevClaro',  LOGO.alto_menu);
+        logoLigar(LOGO.rango_login, 'lgAltoLogin', 'lgAltoLoginNum', 'lgPrevOscuro', LOGO.alto_login);
+    } catch (e) { showToast('No se pudo cargar el logo', 'error'); }
+}
+
+async function subirLogo(variante, input) {
+    const f = input.files[0]; input.value = '';
+    if (!f) return;
+    if (f.size > 2 * 1024 * 1024) { showToast('El logo no puede pesar más de 2 MB', 'warning'); return; }
+    const fd = new FormData(); fd.append('variante', variante); fd.append('archivo', f);
+    try {
+        const r = await fetch('api/logo.php', { method: 'POST', body: fd, credentials: 'include' });
+        const d = await r.json();
+        if (!d.success) { showToast(d.error || 'No se pudo subir el logo', 'error', 6000); return; }
+        LOGO = Object.assign(LOGO, d.data);
+        logoPintar();
+        showToast('Logo actualizado', 'success');
+    } catch (e) { showToast('Error de conexión', 'error'); }
+}
+
+async function quitarLogo(variante) {
+    if (!await confirmAction('Se volverá a usar el logo original de la marca.', { title: '¿Usar el logo original?', okText: 'Usar original', okColor: '#0F172A', okHover: '#1E293B' })) return;
+    try {
+        const r = await fetch('api/logo.php?variante=' + variante, { method: 'DELETE', credentials: 'include' });
+        const d = await r.json();
+        if (!d.success) { showToast(d.error || 'Error', 'error'); return; }
+        LOGO = Object.assign(LOGO, d.data);
+        logoPintar();
+        showToast('Logo original restablecido', 'success');
+    } catch (e) { showToast('Error de conexión', 'error'); }
+}
+
+function restablecerTamanos() {
+    if (!LOGO) return;
+    logoLigar(LOGO.rango_menu,  'lgAltoMenu',  'lgAltoMenuNum',  'lgPrevClaro',  LOGO.def_menu);
+    logoLigar(LOGO.rango_login, 'lgAltoLogin', 'lgAltoLoginNum', 'lgPrevOscuro', LOGO.def_login);
+}
+
+async function guardarTamanosLogo() {
+    const btn = lg('btnGuardarLogo'); btn.disabled = true;
+    try {
+        const r = await fetch('api/logo.php', {
+            method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ alto_menu: +lg('lgAltoMenu').value, alto_login: +lg('lgAltoLogin').value })
+        });
+        const d = await r.json();
+        if (!d.success) { showToast(d.error || 'Error al guardar', 'error'); return; }
+        LOGO = Object.assign(LOGO, d.data);
+        // El menú lateral de esta misma página se actualiza al instante
+        const im = document.querySelector('.sidebar-logo img');
+        if (im) im.style.height = LOGO.alto_menu + 'px';
+        showToast('Tamaños guardados', 'success');
+    } catch (e) { showToast('Error de conexión', 'error'); }
+    finally { btn.disabled = false; }
+}
+
+if (document.getElementById('cardLogo')) cargarLogo();
 </script>
+<style>@media(max-width:760px){#logoGrid{grid-template-columns:1fr !important}}</style>
 
 <?php include __DIR__ . '/includes/footer.php'; ?>

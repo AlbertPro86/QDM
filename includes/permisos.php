@@ -94,6 +94,7 @@ function permApis(): array {
         'config_correo'         => [['configuraciones'], ['configuraciones']],
         'notificacion_resumen'  => [['dashboard', 'configuraciones'], ['dashboard', 'configuraciones']],
         'mejoras'               => [['mejoras'], ['mejoras']],
+        'logo'                  => [['configuraciones'], ['configuraciones']],
     ];
 }
 

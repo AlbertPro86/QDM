@@ -7,6 +7,10 @@ require_once __DIR__ . '/includes/auth.php';
 require_once __DIR__ . '/includes/functions.php';
 requireAuth();
 
+// Visibilidad por rol: lo financiero solo para roles con acceso a Finanzas
+$verFin      = puedeVer('finanzas');
+$verClientes = puedeVer('clientes');
+
 $pdo = db();
 
 // ── Filtro mes ──────────────────────────────────────────────────────────────
@@ -97,6 +101,7 @@ $actividadLog = $pdo->query("
            u.nombre AS user_nombre
     FROM actividad_log al
     LEFT JOIN usuarios u ON u.id = al.usuario_id
+    " . ($verFin ? '' : "WHERE COALESCE(al.entidad,'') NOT IN ('transacciones','transaccion_items','facturas')") . "
     ORDER BY al.created_at DESC
     LIMIT 25
 ")->fetchAll();
@@ -271,7 +276,9 @@ include __DIR__ . '/includes/header.php';
         <?php if(!$isCurrent): ?>
         <a href="?" class="btn btn-secondary">Mes actual</a>
         <?php endif; ?>
+        <?php if ($verFin): ?>
         <a href="finanzas.php" class="btn btn-secondary">Ir a Finanzas</a>
+        <?php endif; ?>
         <button onclick="openWidgetPanel()" class="btn btn-secondary" title="Personalizar widgets">
             <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
             Personalizar
@@ -284,8 +291,10 @@ include __DIR__ . '/includes/header.php';
 </div>
 
 <!-- ── Fila financiera principal ─────────────────────────────────────────── -->
-<div data-widget="finanzas" class="dash-fin-grid" style="display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:14px;margin-bottom:20px">
+<?php if ($verFin || $verClientes): ?>
+<div data-widget="finanzas" class="dash-fin-grid" style="display:grid;grid-template-columns:<?= $verFin ? ($verClientes ? '1.3fr 1fr 1fr 1fr' : '1.3fr 1fr 1fr') : 'minmax(0,340px)' ?>;gap:14px;margin-bottom:20px">
 
+<?php if ($verFin): ?>
     <!-- Ingresos — card hero -->
     <a href="finanzas.php" style="text-decoration:none;display:block;background:#E3F1E8;border:1.5px solid #B8DEC5;border-radius:3px;padding:20px 22px;transition:box-shadow .15s"
         onmouseenter="this.style.boxShadow='0 2px 8px rgba(14,14,12,.08)'" onmouseleave="this.style.boxShadow='none'">
@@ -328,7 +337,9 @@ include __DIR__ . '/includes/header.php';
             </span>
         </div>
     </a>
+<?php endif; ?>
 
+<?php if ($verClientes): ?>
     <!-- Clientes Activos -->
     <a href="clientes.php" style="text-decoration:none;display:block;background:#FAFAF7;border:1.5px solid #E8E5DD;border-radius:3px;padding:20px 22px;transition:box-shadow .15s"
         onmouseenter="this.style.boxShadow='0 2px 8px rgba(14,14,12,.08)'" onmouseleave="this.style.boxShadow='none'">
@@ -343,8 +354,10 @@ include __DIR__ . '/includes/header.php';
             <span class="pct-pill" style="background:#E8E5DD;color:#0E0E0C">Cartera</span>
         </div>
     </a>
+<?php endif; ?>
 
 </div>
+<?php endif; ?>
 
 <!-- ── Cuerpo principal ───────────────────────────────────────────────────── -->
 <div class="dash-main-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px">
@@ -519,6 +532,7 @@ include __DIR__ . '/includes/header.php';
         <?php endif; ?>
     </div>
 
+    <?php if ($verFin): ?>
     <!-- Resumen financiero del mes -->
     <div data-widget="resumen_financiero" class="dash-card" style="padding:0;overflow:hidden">
         <div style="padding:16px 20px;border-bottom:1px solid #EFECE5;display:flex;justify-content:space-between;align-items:center">
@@ -558,6 +572,7 @@ include __DIR__ . '/includes/header.php';
             <?php endforeach; ?>
         </div>
     </div>
+    <?php endif; ?>
 
     <!-- Historial de actividad -->
     <div data-widget="actividad" class="dash-card" style="padding:0;overflow:hidden;display:flex;flex-direction:column">
@@ -620,6 +635,9 @@ include __DIR__ . '/includes/header.php';
             'resumen_financiero' => ['Resumen Financiero',    'Barras y datos clave del mes'],
             'actividad'          => ['Actividad Reciente',    'Historial de acciones del CRM'],
         ];
+        if (!$verFin) unset($wgDefs['resumen_financiero']);
+        if (!$verFin && !$verClientes) unset($wgDefs['finanzas']);
+        if (!$verFin && $verClientes) $wgDefs['finanzas'] = ['Clientes Activos', 'Resumen de la cartera de clientes'];
         foreach($wgDefs as $wid => [$wname, $wdesc]):
         ?>
         <div class="wg-toggle-row" onclick="document.getElementById('wgcb-<?=$wid?>').click()">

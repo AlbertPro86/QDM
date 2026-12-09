@@ -3,6 +3,9 @@
  * CRM QUANTUN Digital - Sidebar Navigation
  */
 $currentPage = basename($_SERVER['PHP_SELF'], '.php');
+require_once __DIR__ . '/crm_config.php';
+require_once __DIR__ . '/logo.php';
+$logoMenu = crmLogo('claro');
 $user = getCurrentUser();
 
 try {
@@ -34,7 +37,7 @@ try {
     <!-- Logo + Collapse btn -->
     <div class="sidebar-header">
         <a href="dashboard.php" class="sidebar-logo">
-            <img src="Assets/logo_quantun_digital_negro.png" alt="QUANTUN Digital">
+            <img src="<?= htmlspecialchars($logoMenu['src']) ?>" alt="<?= htmlspecialchars(APP_NAME) ?>" style="height:<?= (int)$logoMenu['alto'] ?>px;width:auto;max-width:170px;object-fit:contain">
         </a>
         <button class="sidebar-collapse-btn" id="sidebarCollapseBtn" onclick="toggleSidebarCollapse()" title="Colapsar menú">
             <svg width="15" height="15" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
@@ -190,6 +193,15 @@ try {
         <div style="height:1px;background:var(--color-border);margin:6px 14px"></div>
         <?php endif; ?>
 
+        <?php if (esAdminRol()): ?>
+        <a href="usuarios.php" class="nav-link <?= $currentPage === 'usuarios' ? 'active' : '' ?>" id="nav-usuarios" title="Usuarios y Roles">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+            </svg>
+            <span class="nav-link-text">Usuarios y Roles</span>
+        </a>
+        <?php endif; ?>
+
         <?php if (puedeVerPagina('configuraciones')): ?>
         <a href="configuraciones.php" class="nav-link <?= $currentPage === 'configuraciones' ? 'active' : '' ?>" id="nav-configuraciones" title="Configuraciones">
             <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
@@ -232,14 +244,6 @@ try {
                 <?php endif; ?>
             </span>
             <span class="nav-link-text">Agenda</span>
-        </a>
-        <?php endif; ?>
-        <?php if (esAdminRol()): ?>
-        <a href="usuarios.php" class="nav-link <?= $currentPage === 'usuarios' ? 'active' : '' ?>" id="nav-usuarios" title="Usuarios y Roles">
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
-            </svg>
-            <span class="nav-link-text">Usuarios y Roles</span>
         </a>
         <?php endif; ?>
     </nav>
