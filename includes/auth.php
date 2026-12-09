@@ -4,6 +4,7 @@
  */
 
 require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/permisos.php';
 
 /**
  * Intentar autenticar un usuario
@@ -24,6 +25,7 @@ function login($email, $password) {
         $_SESSION['user_nombre'] = $user['nombre'];
         $_SESSION['user_email'] = $user['email'];
         $_SESSION['user_rol'] = $user['rol'];
+        $_SESSION['user_rol_id'] = $user['rol_id'] ?? null;
         $_SESSION['user_avatar'] = $user['avatar_url'];
         $_SESSION['logged_in'] = true;
 
@@ -50,7 +52,16 @@ function logout() {
  * Verificar si el usuario está autenticado
  */
 function isAuthenticated() {
-    return isset($_SESSION['logged_in']) && $_SESSION['logged_in'] === true;
+    if (!isset($_SESSION['logged_in']) || $_SESSION['logged_in'] !== true) return false;
+
+    // El usuario debe seguir existiendo y activo (si un admin lo desactiva, pierde la sesión)
+    if (!permUsuarioActual()) {
+        session_unset();
+        return false;
+    }
+    // Permisos por rol sobre la API que se está llamando
+    permValidarApi();
+    return true;
 }
 
 /**
@@ -61,13 +72,14 @@ function requireAuth() {
         header('Location: ' . APP_URL . '/index.php');
         exit;
     }
+    permValidarPagina();
 }
 
 /**
  * Verificar si el usuario es admin
  */
 function isAdmin() {
-    return isset($_SESSION['user_rol']) && $_SESSION['user_rol'] === 'admin';
+    return isAuthenticated() && esAdminRol();
 }
 
 /**
@@ -79,7 +91,7 @@ function getCurrentUser() {
         'id' => $_SESSION['user_id'],
         'nombre' => $_SESSION['user_nombre'],
         'email' => $_SESSION['user_email'],
-        'rol' => $_SESSION['user_rol'],
+        'rol' => $_SESSION['user_rol_nombre'] ?? $_SESSION['user_rol'],
         'avatar' => $_SESSION['user_avatar'],
         'initials' => getInitials($_SESSION['user_nombre'])
     ];

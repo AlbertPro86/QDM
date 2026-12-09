@@ -60,6 +60,10 @@ switch ($_SERVER['REQUEST_METHOD']) {
         if (isset($cfg['notif_dias']) && is_string($cfg['notif_dias'])) {
             $cfg['notif_dias'] = json_decode($cfg['notif_dias'], true);
         }
+        // La contraseña SMTP solo la ve quien puede editar Configuraciones
+        if (function_exists('puedeEditar') && !puedeEditar('configuraciones')) {
+            unset($cfg['smtp_password']);
+        }
         jsonResponse(['success' => true, 'data' => $cfg]);
         break;
 

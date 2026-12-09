@@ -104,3 +104,9 @@ $flash = getFlash();
 
             <!-- Contenido de la página -->
             <div class="content-area">
+            <?php if (permNivelPaginaActual() === PERM_VER): ?>
+                <div class="perm-readonly-banner" style="display:flex;align-items:center;gap:10px;background:var(--color-info-bg);color:var(--color-info);border-radius:8px;padding:10px 14px;font-size:13px;font-weight:500;margin-bottom:14px">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" style="flex:none"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                    Modo solo lectura: tu rol puede consultar este módulo, pero no crear, editar ni eliminar.
+                </div>
+            <?php endif; ?>

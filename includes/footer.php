@@ -144,6 +144,21 @@
         };
     })();
 
+    // Permisos: si una API responde 403 por rol, avisar al usuario
+    (function() {
+        if (window.__permFetch) return; window.__permFetch = true;
+        const _fetch = window.fetch;
+        window.fetch = async function(...args) {
+            const res = await _fetch.apply(this, args);
+            if (res.status === 403) {
+                res.clone().json().then(j => {
+                    if (j && j.permiso === false && window.showToast) showToast(j.error || 'No tienes permiso para esta acción', 'warning', 4500);
+                }).catch(() => {});
+            }
+            return res;
+        };
+    })();
+
     // Format money helper
     function formatMoney(amount, symbol = '$') {
         return symbol + ' ' + parseFloat(amount).toLocaleString('es-CO', {
